@@ -63,7 +63,8 @@ label.f{display:block;font-size:13px;color:var(--muted)}
 input[type=number]{
   width:100%;margin-top:6px;padding:12px;border-radius:12px;
   border:1px solid var(--border);background:rgba(0,0,0,.25);
-  color:var(--text);font-size:16px;outline:none;font-family:inherit
+  color:var(--text);font-size:16px;outline:none;font-family:inherit;
+  direction:ltr;text-align:right;font-variant-numeric:tabular-nums
 }
 input[type=number]:focus{border-color:var(--accent)}
 .checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
@@ -89,11 +90,13 @@ input[type=number]:focus{border-color:var(--accent)}
 .kpi small{color:var(--muted);font-size:12px;display:block}
 .kpi b{font-size:18px;display:block;margin-top:4px;font-variant-numeric:tabular-nums}
 .kpi.big b{color:var(--accent);font-size:22px}
+.num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
 .tbl-wrap{overflow-x:auto;margin-top:6px;-webkit-overflow-scrolling:touch}
-table{width:100%;border-collapse:collapse;font-size:13px}
+table{width:100%;min-width:620px;border-collapse:collapse;font-size:13px}
 th,td{padding:9px 8px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap}
 th{color:var(--muted);font-weight:600;font-size:12px}
-td.num{font-variant-numeric:tabular-nums}
+th.num,td.num{text-align:left}
+td.mat{white-space:normal;min-width:150px;font-weight:600;line-height:1.45}
 tfoot td{font-weight:700;color:var(--accent);border-bottom:0}
 ul.ws{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 ul.ws li{
@@ -109,6 +112,22 @@ ul.ws li b{font-variant-numeric:tabular-nums;color:var(--accent);white-space:now
   padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:.3s;pointer-events:none;z-index:9
 }
 .toast.show{opacity:1}
+@media (max-width:600px){
+  .tbl-wrap{overflow:visible}
+  table{min-width:0}
+  table,tbody,tfoot,tr,td{display:block;width:100%}
+  thead{display:none}
+  tbody tr,tfoot tr{
+    border:1px solid var(--border);border-radius:14px;padding:10px 12px;
+    margin-bottom:10px;background:rgba(0,0,0,.18)
+  }
+  td{border-bottom:0;padding:5px 0;white-space:normal}
+  td.mat{min-width:0;font-size:14px;padding-bottom:8px;margin-bottom:6px;border-bottom:1px solid var(--border)}
+  td[data-label]{display:flex;justify-content:space-between;align-items:center;gap:14px}
+  td[data-label]::before{content:attr(data-label);color:var(--muted);font-size:12px;font-weight:400}
+  tfoot td{color:var(--accent)}
+  tfoot td.mat{color:var(--text)}
+}
 @media (max-width:480px){
   .grid3{grid-template-columns:1fr 1fr 1fr;gap:8px}
   .grid2{grid-template-columns:1fr}
@@ -121,6 +140,14 @@ ul.ws li b{font-variant-numeric:tabular-nums;color:var(--accent);white-space:now
   .card{box-shadow:none;background:#fff;color:#000;border-color:#bbb;backdrop-filter:none}
   .card h2,.kpi.big b,tfoot td,ul.ws li b{color:#000}
   th,td,.kpi,ul.ws li{color:#000;background:#fff}
+  table{display:table;min-width:0;font-size:11px}
+  thead{display:table-header-group}
+  tbody,tfoot{display:table-row-group}
+  tr{display:table-row}
+  td{display:table-cell}
+  tbody tr,tfoot tr{border:0;padding:0;margin:0;background:#fff}
+  td[data-label]{display:table-cell}
+  td[data-label]::before{content:none}
 }
 </style>
 </head>
@@ -129,10 +156,10 @@ ul.ws li b{font-variant-numeric:tabular-nums;color:var(--accent);white-space:now
 
   <header>
     <div>
-      <h1>🪟 حاسبة PVC</h1>
+      <h1>حاسبة PVC</h1>
       <p class="sub">نوافذ وأبواب · تكلفة المواد والورشة بالدينار الجزائري</p>
     </div>
-    <button class="btn ghost noprint" id="btnSettings" type="button">⚙️ الأسعار</button>
+    <button class="btn ghost noprint" id="btnSettings" type="button">الأسعار</button>
   </header>
 
   <section class="card" id="formCard">
@@ -271,7 +298,8 @@ ul.ws li b{font-variant-numeric:tabular-nums;color:var(--accent);white-space:now
   let lastInput = null;
 
   const $ = (id) => document.getElementById(id);
-  const fmt = (n) => Math.round(n).toLocaleString("en-US").replace(/,/g, " ");
+  const fmt = (n) => Math.round(n).toLocaleString("en-US");
+  const money = (n) => '<span class="num" dir="ltr">' + fmt(n) + "</span> د.ج";
   const fx = (n, d) => n.toLocaleString("en-US", { maximumFractionDigits: d === undefined ? 2 : d });
 
   /* ============ التخزين ============ */
@@ -333,7 +361,9 @@ ul.ws li b{font-variant-numeric:tabular-nums;color:var(--accent);white-space:now
       const pw = Math.max(leafW - GLASS_DEDUCT, 0.05);
       const ph = Math.max(h - GLASS_DEDUCT, 0.05);
       panelArea = leaves * pw * ph;
+      beadML = leaves * 2 * (pw + ph); // بيط تثبيت لوح الباب
     }
+    beadML = beadML * k; // هدر القص على البيط
 
     // الفرنجات والأقفال والمقابض
     let hinges = 0, handles = 0, locks = 0, doorLocks = 0, flush = 0, rollers = 0;
@@ -373,11 +403,11 @@ ul.ws li b{font-variant-numeric:tabular-nums;color:var(--accent);white-space:now
       { id: "bead", name: "بيط تثبيت الزجاج", unit: "م.ط", q: beadML, p: cfg.bead, ws: true },
       { id: "gasket", name: "جوان مطاط", unit: "م.ط", q: gasketML, p: cfg.gasket, ws: true },
       { id: "track", name: "رايل منزلقة سفلي", unit: "م.ط", q: trackML, p: cfg.track, ws: true },
-      { id: "threshold", name: "عتبة باب", unit: "م.ط", q: isDoor ? w : 0, p: cfg.threshold, ws: true },
+      { id: "threshold", name: "عتبة باب", unit: "م.ط", q: isDoor ? w * k : 0, p: cfg.threshold, ws: true },
       { id: "hinge", name: isDoor ? "مفصلات باب" : "مفصلات", unit: "قطعة", q: hinges,
         p: isDoor ? cfg.doorHinge : cfg.hinge, ws: true, pc: true },
       { id: "handle", name: "مقابض", unit: "قطعة", q: handles, p: cfg.handle, ws: true, pc: true },
-      { id: "lock", name: "عقدة متعددة النقاط", unit: "قطعة", q: locks, p: cfg.lock, ws: true, pc: true },
+      { id: "lock", name: isSliding ? "قفل منزلقة" : "عقدة متعددة النقاط", unit: "قطعة", q: locks, p: cfg.lock, ws: true, pc: true },
       { id: "doorLock", name: "قفل باب", unit: "قطعة", q: doorLocks, p: cfg.doorLock, ws: true, pc: true },
       { id: "flush", name: "مزلاج الضلفة الثانية", unit: "قطعة", q: flush, p: cfg.flushBolt, ws: true, pc: true },
       { id: "roller", name: "بكرات منزلقة", unit: "قطعة", q: rollers, p: cfg.roller, ws: true, pc: true },
@@ -412,11 +442,11 @@ ul.ws li b{font-variant-numeric:tabular-nums;color:var(--accent);white-space:now
     const type = currentType();
     const w = parseFloat($("inW").value);
     const h = parseFloat($("inH").value);
-    const qty = parseInt($("inQ").value, 10);
+    const qty = Number($("inQ").value);
     const errors = [];
     if (!isFinite(w) || w < 30 || w > 500) errors.push("أدخل عرضاً بين 30 و 500 سم.");
     if (!isFinite(h) || h < 30 || h > 350) errors.push("أدخل ارتفاعاً بين 30 و 350 سم.");
-    if (!isFinite(qty) || qty < 1 || qty > 999) errors.push("أدخل كمية بين 1 و 999.");
+    if (!Number.isInteger(qty) || qty < 1 || qty > 999) errors.push("أدخل كمية صحيحة بين 1 و 999.");
     if (errors.length) return { error: errors.join(" ") };
     return {
       value: {
@@ -463,46 +493,46 @@ ul.ws li b{font-variant-numeric:tabular-nums;color:var(--accent);white-space:now
 
     const tableRows = unit.rows.map((r) =>
       "<tr>" +
-      "<td>" + r.name + "</td>" +
-      "<td>" + r.unit + "</td>" +
-      '<td class="num">' + fx(r.q, 2) + "</td>" +
-      '<td class="num">' + fmt(r.p) + "</td>" +
-      '<td class="num">' + fmt(r.cost) + "</td>" +
-      '<td class="num">' + fmt(r.cost * qty) + "</td>" +
+      '<td class="mat">' + r.name + "</td>" +
+      '<td data-label="الوحدة">' + r.unit + "</td>" +
+      '<td class="num" dir="ltr" data-label="الكمية للقطعة">' + fx(r.q, 2) + "</td>" +
+      '<td class="num" dir="ltr" data-label="السعر (د.ج)">' + fmt(r.p) + "</td>" +
+      '<td class="num" dir="ltr" data-label="تكلفة القطعة (د.ج)">' + fmt(r.cost) + "</td>" +
+      '<td class="num" dir="ltr" data-label="تكلفة الطلب (د.ج)">' + fmt(r.cost * qty) + "</td>" +
       "</tr>"
     ).join("");
 
     const workshop = unit.rows.filter((r) => r.ws).map((r) => {
       const need = r.pc ? Math.ceil(r.q * qty) : Math.round(r.q * qty * 100) / 100;
-      return '<li><span>' + r.name + '</span><b>' + fx(need, 2) + " " + r.unit + "</b></li>";
+      return '<li><span>' + r.name + '</span><b><span class="num" dir="ltr">' + fx(need, 2) + "</span> " + r.unit + "</b></li>";
     }).join("");
 
     $("result").innerHTML =
       '<section class="card">' +
         '<div class="row"><h2 style="margin:0">النتيجة</h2><span class="hint">' + typeTxt +
-        " · " + fx(inp.w, 0) + " × " + fx(inp.h, 0) + " سم · الكمية " + qty + "</span></div>" +
+        ' · <span class="num" dir="ltr">' + fx(inp.w, 0) + " × " + fx(inp.h, 0) + '</span> سم · الكمية <span class="num" dir="ltr">' + qty + "</span></span></div>" +
         '<div class="kpis">' +
-          '<div class="kpi"><small>تكلفة القطعة الواحدة</small><b>' + fmt(unit.unitCost) + " د.ج</b></div>" +
-          '<div class="kpi big"><small>المجموع (تكلفة الطلب)</small><b>' + fmt(total) + " د.ج</b></div>" +
-          '<div class="kpi"><small>سعر البيع للقطعة (هامش ' + fx(S.marginPct, 1) + '%)</small><b>' + fmt(saleUnit) + " د.ج</b></div>" +
-          '<div class="kpi"><small>سعر البيع للطلب</small><b>' + fmt(saleTotal) + " د.ج</b></div>" +
+          '<div class="kpi"><small>تكلفة القطعة الواحدة</small><b>' + money(unit.unitCost) + "</b></div>" +
+          '<div class="kpi big"><small>المجموع (تكلفة الطلب)</small><b>' + money(total) + "</b></div>" +
+          '<div class="kpi"><small>سعر البيع للقطعة (هامش <span class="num" dir="ltr">' + fx(S.marginPct, 1) + '%</span>)</small><b>' + money(saleUnit) + "</b></div>" +
+          '<div class="kpi"><small>سعر البيع للطلب</small><b>' + money(saleTotal) + "</b></div>" +
         "</div>" +
       "</section>" +
 
       '<section class="card">' +
         "<h2>تفصيل المواد والتكلفة</h2>" +
         '<div class="tbl-wrap"><table>' +
-          "<thead><tr><th>المادة</th><th>الوحدة</th><th>الكمية للقطعة</th><th>السعر</th><th>تكلفة القطعة</th><th>تكلفة الطلب</th></tr></thead>" +
+          '<thead><tr><th>المادة</th><th>الوحدة</th><th class="num">الكمية للقطعة</th><th class="num">السعر (د.ج)</th><th class="num">تكلفة القطعة (د.ج)</th><th class="num">تكلفة الطلب (د.ج)</th></tr></thead>' +
           "<tbody>" + tableRows + "</tbody>" +
-          '<tfoot><tr><td colspan="4">المجموع</td><td class="num">' + fmt(unit.unitCost) +
-          '</td><td class="num">' + fmt(total) + "</td></tr></tfoot>" +
+          '<tfoot><tr><td class="mat" colspan="4">المجموع</td><td class="num" dir="ltr" data-label="تكلفة القطعة (د.ج)">' + fmt(unit.unitCost) +
+          '</td><td class="num" dir="ltr" data-label="تكلفة الطلب (د.ج)">' + fmt(total) + "</td></tr></tfoot>" +
         "</table></div>" +
         '<p class="hint">الكميات تقريبية وتشمل نسبة الهدر في القص. الأسعار قابلة للتعديل من زر الأسعار.</p>' +
       "</section>" +
 
       '<section class="card">' +
         '<div class="row"><h2 style="margin:0">قائمة مواد الورشة</h2>' +
-        '<button class="btn ghost noprint" id="btnPrint" type="button">🖨️ طباعة</button></div>' +
+        '<button class="btn ghost noprint" id="btnPrint" type="button">طباعة</button></div>' +
         '<ul class="ws">' + workshop + "</ul>" +
         '<p class="hint">الكميات الإجمالية للطلب كاملاً، والقطع مقرّبة للأعلى.</p>' +
       "</section>";
@@ -514,7 +544,7 @@ ul.ws li b{font-variant-numeric:tabular-nums;color:var(--accent);white-space:now
   /* ============ الإعدادات ============ */
   function renderSettings() {
     $("settings").innerHTML =
-      "<h2>⚙️ الأسعار والإعدادات</h2>" +
+      "<h2>الأسعار والإعدادات</h2>" +
       '<p class="hint">الأسعار بالدينار الجزائري، وهي تقديرية. عدّلها حسب سوقك وتُحفظ تلقائياً على هذا الجهاز.</p>' +
       '<div class="grid2" style="margin-top:12px">' +
         PRICE_FIELDS.map(([k, l]) =>
@@ -532,7 +562,10 @@ ul.ws li b{font-variant-numeric:tabular-nums;color:var(--accent);white-space:now
         const v = parseFloat($("s_" + k).value);
         if (isFinite(v) && v >= 0) S[k] = v;
       });
+      S.waste = Math.min(S.waste, 100);
+      S.colorPct = Math.min(S.colorPct, 100);
       persistSettings();
+      renderSettings();
       toast("تم حفظ الأسعار");
       if (lastInput) renderResult(lastInput);
     });
