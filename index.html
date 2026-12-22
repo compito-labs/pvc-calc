@@ -134,20 +134,32 @@ ul.ws li b{font-variant-numeric:tabular-nums;color:var(--accent);white-space:now
   ul.ws{grid-template-columns:1fr}
   .kpis{grid-template-columns:1fr 1fr}
 }
+#invoice{display:none}
 @media print{
+  @page{size:A4;margin:10mm}
   body{background:#fff;color:#000}
-  .noprint{display:none!important}
-  .card{box-shadow:none;background:#fff;color:#000;border-color:#bbb;backdrop-filter:none}
-  .card h2,.kpi.big b,tfoot td,ul.ws li b{color:#000}
-  th,td,.kpi,ul.ws li{color:#000;background:#fff}
-  table{display:table;min-width:0;font-size:11px}
-  thead{display:table-header-group}
-  tbody,tfoot{display:table-row-group}
-  tr{display:table-row}
-  td{display:table-cell}
-  tbody tr,tfoot tr{border:0;padding:0;margin:0;background:#fff}
-  td[data-label]{display:table-cell}
-  td[data-label]::before{content:none}
+  .wrap,.toast{display:none!important}
+  #invoice{display:block;font-size:12px;line-height:1.45;color:#000}
+  .inv-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #0b6e63;padding-bottom:8px;margin-bottom:10px}
+  .inv-head h1{font-size:22px;margin:0;color:#0b6e63}
+  .inv-head .sub{color:#444;font-size:11px}
+  .inv-date{font-size:12px;color:#333;text-align:left}
+  .inv-meta{display:flex;flex-wrap:wrap;gap:6px 22px;background:#f2f7f6;border:1px solid #cfdedb;border-radius:8px;padding:8px 12px;margin-bottom:10px}
+  .inv-meta b{color:#0b6e63}
+  #invoice h2{font-size:14px;margin:12px 0 6px;color:#0b6e63}
+  #invoice table{width:100%;min-width:0;border-collapse:collapse;font-size:11.5px}
+  #invoice th{background:#0b6e63;color:#fff;padding:6px 8px;border:1px solid #0b6e63;text-align:right}
+  #invoice td{padding:4px 8px;border:1px solid #ccc;text-align:right;white-space:nowrap}
+  #invoice td.mat{white-space:normal;font-weight:600;min-width:0}
+  #invoice th.num,#invoice td.num{text-align:left}
+  #invoice tfoot td{font-weight:800;background:#e8f3f1;color:#000}
+  #invoice ul.ws{grid-template-columns:repeat(3,1fr);gap:5px}
+  #invoice ul.ws li{background:#fff;border:1px solid #ccc;border-radius:6px;padding:5px 8px;font-size:11.5px;color:#000}
+  #invoice ul.ws li b{color:#0b6e63}
+  .inv-totals{margin-top:12px;border:2px solid #0b6e63;border-radius:10px;padding:10px 14px}
+  .inv-totals .line{display:flex;justify-content:space-between;font-size:13px;padding:2px 0}
+  .inv-totals .grand{font-size:19px;font-weight:800;color:#0b6e63;border-top:1px solid #cfdedb;margin-top:6px;padding-top:8px}
+  .inv-note{margin-top:8px;font-size:10.5px;color:#555;text-align:center}
 }
 </style>
 </head>
@@ -206,6 +218,7 @@ ul.ws li b{font-variant-numeric:tabular-nums;color:var(--accent);white-space:now
 
 </div>
 <div class="toast" id="toast"></div>
+<div id="invoice"></div>
 
 <script>
 (function () {
@@ -539,6 +552,41 @@ ul.ws li b{font-variant-numeric:tabular-nums;color:var(--accent);white-space:now
 
     $("result").classList.remove("hide");
     $("btnPrint").addEventListener("click", () => window.print());
+    renderInvoice(inp, unit, qty, total, saleUnit, saleTotal, typeTxt, tableRows, workshop);
+  }
+
+  /* ============ الفاتورة للطباعة (صفحة A4 واحدة) ============ */
+  function renderInvoice(inp, unit, qty, total, saleUnit, saleTotal, typeTxt, tableRows, workshop) {
+    const opts = [];
+    if (inp.opts.net) opts.push("ناموسية");
+    if (inp.opts.dglass) opts.push("زجاج مزدوج");
+    if (inp.opts.color) opts.push("لون خاص");
+    if (inp.opts.install) opts.push("تركيب");
+    const today = new Date().toLocaleDateString("fr-FR");
+    $("invoice").innerHTML =
+      '<div class="inv-head"><div><h1>فاتورة — حاسبة PVC</h1>' +
+      '<p class="sub">نوافذ وأبواب · تكلفة المواد والورشة بالدينار الجزائري</p></div>' +
+      '<div class="inv-date">التاريخ: <span class="num" dir="ltr">' + today + "</span></div></div>" +
+      '<div class="inv-meta">' +
+      "<span><b>المنتج:</b> " + typeTxt + "</span>" +
+      '<span><b>المقاسات:</b> <span class="num" dir="ltr">' + fx(inp.w, 0) + " × " + fx(inp.h, 0) + "</span> سم</span>" +
+      '<span><b>الكمية:</b> <span class="num" dir="ltr">' + qty + "</span></span>" +
+      (opts.length ? "<span><b>الإضافات:</b> " + opts.join("، ") + "</span>" : "") +
+      "</div>" +
+      "<h2>تفصيل المواد والتكلفة</h2>" +
+      "<table><thead><tr><th>المادة</th><th>الوحدة</th><th class=\"num\">الكمية للقطعة</th><th class=\"num\">السعر (د.ج)</th><th class=\"num\">تكلفة القطعة (د.ج)</th><th class=\"num\">تكلفة الطلب (د.ج)</th></tr></thead>" +
+      "<tbody>" + tableRows + "</tbody>" +
+      '<tfoot><tr><td class="mat" colspan="4">المجموع</td><td class="num" dir="ltr">' + fmt(unit.unitCost) +
+      '</td><td class="num" dir="ltr">' + fmt(total) + "</td></tr></tfoot></table>" +
+      "<h2>قائمة مواد الورشة (للطلب كاملاً)</h2>" +
+      '<ul class="ws">' + workshop + "</ul>" +
+      '<div class="inv-totals">' +
+      '<div class="line"><span>تكلفة القطعة الواحدة</span><span>' + money(unit.unitCost) + "</span></div>" +
+      '<div class="line"><span>مجموع التكلفة</span><span>' + money(total) + "</span></div>" +
+      '<div class="line"><span>سعر البيع للقطعة</span><span>' + money(saleUnit) + "</span></div>" +
+      '<div class="line grand"><span>سعر البيع للطلب</span><span>' + money(saleTotal) + "</span></div>" +
+      "</div>" +
+      '<p class="inv-note">الكميات تقريبية وتشمل نسبة الهدر في القص.</p>';
   }
 
   /* ============ الإعدادات ============ */
