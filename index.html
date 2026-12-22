@@ -26,28 +26,28 @@ body{
     linear-gradient(160deg,var(--bg1),var(--bg2));
   background-attachment:fixed;
 }
-.wrap{max-width:720px;margin:0 auto;padding:16px 14px 48px}
-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.wrap{max-width:720px;margin:0 auto;padding:12px 12px 104px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
 h1{font-size:20px;margin:0}
 .sub{color:var(--muted);font-size:13px;margin:2px 0 0}
 .card{
   background:var(--glass);
   border:1px solid var(--border);
   border-radius:var(--radius);
-  padding:16px;
+  padding:14px;
   backdrop-filter:blur(14px);
   -webkit-backdrop-filter:blur(14px);
   box-shadow:0 10px 30px rgba(0,0,0,.25);
-  margin-bottom:14px;
+  margin-bottom:10px;
 }
-.card h2{font-size:15px;margin:0 0 12px;color:var(--accent)}
-.card h2.sec{margin-top:18px}
+.card h2{font-size:15px;margin:0 0 10px;color:var(--accent)}
+.card h2.sec{margin-top:14px}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:rgba(0,0,0,.2);padding:4px;border-radius:14px}
-.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px;margin-top:8px}
 .opt{position:relative;display:block;cursor:pointer}
 .opt input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
 .pill{
-  display:block;text-align:center;padding:11px 10px;border-radius:12px;
+  display:block;text-align:center;padding:9px 8px;border-radius:12px;
   border:1px solid var(--border);background:rgba(255,255,255,.04);
   font-size:14px;transition:.2s;user-select:none
 }
@@ -61,15 +61,15 @@ h1{font-size:20px;margin:0}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 label.f{display:block;font-size:13px;color:var(--muted)}
 input[type=number]{
-  width:100%;margin-top:6px;padding:12px;border-radius:12px;
+  width:100%;margin-top:5px;padding:10px;border-radius:12px;
   border:1px solid var(--border);background:rgba(0,0,0,.25);
   color:var(--text);font-size:16px;outline:none;font-family:inherit;
   direction:ltr;text-align:right;font-variant-numeric:tabular-nums
 }
 input[type=number]:focus{border-color:var(--accent)}
-.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .check{
-  display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;
+  display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;
   border:1px solid var(--border);background:rgba(255,255,255,.04);cursor:pointer;font-size:14px
 }
 .check input{accent-color:var(--accent);width:18px;height:18px;margin:0}
@@ -86,7 +86,7 @@ input[type=number]:focus{border-color:var(--accent)}
 .err{color:var(--danger);font-size:13px;margin:10px 0 0;min-height:18px}
 .hint{font-size:12px;color:var(--muted);margin:6px 0 0}
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.kpi{background:rgba(0,0,0,.25);border:1px solid var(--border);border-radius:14px;padding:12px}
+.kpi{background:rgba(0,0,0,.25);border:1px solid var(--border);border-radius:14px;padding:10px 12px}
 .kpi small{color:var(--muted);font-size:12px;display:block}
 .kpi b{font-size:18px;display:block;margin-top:4px;font-variant-numeric:tabular-nums}
 .kpi.big b{color:var(--accent);font-size:22px}
@@ -100,14 +100,14 @@ td.mat{white-space:normal;min-width:150px;font-weight:600;line-height:1.45}
 tfoot td{font-weight:700;color:var(--accent);border-bottom:0}
 ul.ws{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 ul.ws li{
-  display:flex;justify-content:space-between;gap:8px;padding:10px 12px;
+  display:flex;justify-content:space-between;gap:8px;padding:8px 10px;
   border-radius:12px;background:rgba(0,0,0,.2);border:1px solid var(--border);font-size:13px
 }
 ul.ws li b{font-variant-numeric:tabular-nums;color:var(--accent);white-space:nowrap}
 .hide{display:none!important}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:10px}
 .toast{
-  position:fixed;bottom:18px;left:50%;transform:translateX(-50%);
+  position:fixed;bottom:92px;left:50%;transform:translateX(-50%);
   background:#1f2a48;border:1px solid var(--accent);color:var(--text);
   padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:.3s;pointer-events:none;z-index:9
 }
@@ -118,10 +118,10 @@ ul.ws li b{font-variant-numeric:tabular-nums;color:var(--accent);white-space:now
   table,tbody,tfoot,tr,td{display:block;width:100%}
   thead{display:none}
   tbody tr,tfoot tr{
-    border:1px solid var(--border);border-radius:14px;padding:10px 12px;
-    margin-bottom:10px;background:rgba(0,0,0,.18)
+    border:1px solid var(--border);border-radius:14px;padding:8px 12px;
+    margin-bottom:8px;background:rgba(0,0,0,.18)
   }
-  td{border-bottom:0;padding:5px 0;white-space:normal}
+  td{border-bottom:0;padding:3px 0;white-space:normal}
   td.mat{min-width:0;font-size:14px;padding-bottom:8px;margin-bottom:6px;border-bottom:1px solid var(--border)}
   td[data-label]{display:flex;justify-content:space-between;align-items:center;gap:14px}
   td[data-label]::before{content:attr(data-label);color:var(--muted);font-size:12px;font-weight:400}
@@ -131,14 +131,36 @@ ul.ws li b{font-variant-numeric:tabular-nums;color:var(--accent);white-space:now
 @media (max-width:480px){
   .grid3{grid-template-columns:1fr 1fr 1fr;gap:8px}
   .grid2{grid-template-columns:1fr}
-  ul.ws{grid-template-columns:1fr}
+  ul.ws{grid-template-columns:1fr 1fr;gap:6px}
   .kpis{grid-template-columns:1fr 1fr}
 }
+details.fold{padding:0}
+details.fold summary{
+  list-style:none;cursor:pointer;padding:14px;font-size:15px;font-weight:700;color:var(--accent);
+  display:flex;justify-content:space-between;align-items:center;user-select:none
+}
+details.fold summary::-webkit-details-marker{display:none}
+details.fold summary::after{content:"▾";color:var(--muted);transition:transform .2s}
+details.fold[open] summary::after{transform:rotate(180deg)}
+.fold-body{padding:0 14px 14px}
+.price-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}
+.price-grid input[type=number]{padding:8px 10px;font-size:15px}
+.printbar{
+  position:fixed;bottom:0;left:0;right:0;z-index:8;
+  background:rgba(11,16,32,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-top:1px solid var(--border);padding:10px 12px calc(10px + env(safe-area-inset-bottom))
+}
+.printbar-in{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.printbar .pb-total{flex:1;min-width:0}
+.printbar .pb-total small{color:var(--muted);font-size:12px;display:block}
+.printbar .pb-total b{font-size:18px;color:var(--accent);font-variant-numeric:tabular-nums}
+.printbar .btn{width:auto;padding:13px 26px;flex:none}
+.printbar .btn:disabled{opacity:.45;cursor:default}
 #invoice{display:none}
 @media print{
   @page{size:A4;margin:10mm}
   body{background:#fff;color:#000}
-  .wrap,.toast{display:none!important}
+  .wrap,.toast,.printbar{display:none!important}
   #invoice{display:block;font-size:12px;line-height:1.45;color:#000}
   .inv-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #0b6e63;padding-bottom:8px;margin-bottom:10px}
   .inv-head h1{font-size:22px;margin:0;color:#0b6e63}
@@ -169,22 +191,21 @@ ul.ws li b{font-variant-numeric:tabular-nums;color:var(--accent);white-space:now
   <header>
     <div>
       <h1>حاسبة PVC</h1>
-      <p class="sub">نوافذ وأبواب · تكلفة المواد والورشة بالدينار الجزائري</p>
+      <p class="sub">نوافذ وأبواب · بالدينار الجزائري</p>
     </div>
     <button class="btn ghost noprint" id="btnSettings" type="button">الأسعار</button>
   </header>
 
   <section class="card" id="formCard">
-    <h2>1) المنتج</h2>
+    <h2>المنتج</h2>
     <div class="seg" role="radiogroup" aria-label="المنتج">
       <label class="opt"><input type="radio" name="kind" value="window" checked><span class="pill">نافذة</span></label>
       <label class="opt"><input type="radio" name="kind" value="door"><span class="pill">باب</span></label>
     </div>
 
-    <h2 class="sec">2) النوع</h2>
     <div class="chips" id="typeChips" role="radiogroup" aria-label="النوع"></div>
 
-    <h2 class="sec">3) المقاسات والكمية</h2>
+    <h2 class="sec">المقاسات</h2>
     <div class="grid3">
       <div>
         <label class="f" for="inW">العرض (سم)</label>
@@ -200,7 +221,7 @@ ul.ws li b{font-variant-numeric:tabular-nums;color:var(--accent);white-space:now
       </div>
     </div>
 
-    <h2 class="sec">4) إضافات اختيارية</h2>
+    <h2 class="sec">إضافات</h2>
     <div class="checks">
       <label class="check win-only"><input type="checkbox" id="oNet"> ناموسية</label>
       <label class="check win-only"><input type="checkbox" id="oDglass"> زجاج مزدوج</label>
@@ -216,6 +237,12 @@ ul.ws li b{font-variant-numeric:tabular-nums;color:var(--accent);white-space:now
 
   <section id="settings" class="card hide"></section>
 
+</div>
+<div class="printbar noprint">
+  <div class="printbar-in">
+    <div class="pb-total"><small id="pbLabel">سعر البيع للطلب</small><b id="pbTotal">احسب أولاً</b></div>
+    <button class="btn" id="btnPrintBar" type="button" disabled>طباعة الفاتورة</button>
+  </div>
 </div>
 <div class="toast" id="toast"></div>
 <div id="invoice"></div>
@@ -525,33 +552,33 @@ ul.ws li b{font-variant-numeric:tabular-nums;color:var(--accent);white-space:now
         '<div class="row"><h2 style="margin:0">النتيجة</h2><span class="hint">' + typeTxt +
         ' · <span class="num" dir="ltr">' + fx(inp.w, 0) + " × " + fx(inp.h, 0) + '</span> سم · الكمية <span class="num" dir="ltr">' + qty + "</span></span></div>" +
         '<div class="kpis">' +
-          '<div class="kpi"><small>تكلفة القطعة الواحدة</small><b>' + money(unit.unitCost) + "</b></div>" +
-          '<div class="kpi big"><small>المجموع (تكلفة الطلب)</small><b>' + money(total) + "</b></div>" +
-          '<div class="kpi"><small>سعر البيع للقطعة (هامش <span class="num" dir="ltr">' + fx(S.marginPct, 1) + '%</span>)</small><b>' + money(saleUnit) + "</b></div>" +
-          '<div class="kpi"><small>سعر البيع للطلب</small><b>' + money(saleTotal) + "</b></div>" +
+          '<div class="kpi"><small>مجموع التكلفة</small><b>' + money(total) + "</b></div>" +
+          '<div class="kpi big"><small>سعر البيع للطلب</small><b>' + money(saleTotal) + "</b></div>" +
         "</div>" +
+        '<p class="hint" style="text-align:center;margin-top:8px">القطعة الواحدة: تكلفة ' + money(unit.unitCost) +
+        " · بيع " + money(saleUnit) + ' (هامش <span class="num" dir="ltr">' + fx(S.marginPct, 1) + '%</span>)</p>' +
       "</section>" +
 
-      '<section class="card">' +
-        "<h2>تفصيل المواد والتكلفة</h2>" +
-        '<div class="tbl-wrap"><table>' +
+      '<details class="card fold">' +
+        "<summary>تفصيل المواد والتكلفة</summary>" +
+        '<div class="fold-body"><div class="tbl-wrap"><table>' +
           '<thead><tr><th>المادة</th><th>الوحدة</th><th class="num">الكمية للقطعة</th><th class="num">السعر (د.ج)</th><th class="num">تكلفة القطعة (د.ج)</th><th class="num">تكلفة الطلب (د.ج)</th></tr></thead>' +
           "<tbody>" + tableRows + "</tbody>" +
           '<tfoot><tr><td class="mat" colspan="4">المجموع</td><td class="num" dir="ltr" data-label="تكلفة القطعة (د.ج)">' + fmt(unit.unitCost) +
           '</td><td class="num" dir="ltr" data-label="تكلفة الطلب (د.ج)">' + fmt(total) + "</td></tr></tfoot>" +
         "</table></div>" +
-        '<p class="hint">الكميات تقريبية وتشمل نسبة الهدر في القص. الأسعار قابلة للتعديل من زر الأسعار.</p>' +
-      "</section>" +
+        '<p class="hint">الكميات تقريبية وتشمل نسبة الهدر في القص. الأسعار قابلة للتعديل من زر الأسعار.</p></div>' +
+      "</details>" +
 
-      '<section class="card">' +
-        '<div class="row"><h2 style="margin:0">قائمة مواد الورشة</h2>' +
-        '<button class="btn ghost noprint" id="btnPrint" type="button">طباعة</button></div>' +
-        '<ul class="ws">' + workshop + "</ul>" +
-        '<p class="hint">الكميات الإجمالية للطلب كاملاً، والقطع مقرّبة للأعلى.</p>' +
-      "</section>";
+      '<details class="card fold">' +
+        "<summary>قائمة مواد الورشة</summary>" +
+        '<div class="fold-body"><ul class="ws">' + workshop + "</ul>" +
+        '<p class="hint">الكميات الإجمالية للطلب كاملاً، والقطع مقرّبة للأعلى.</p></div>' +
+      "</details>";
 
     $("result").classList.remove("hide");
-    $("btnPrint").addEventListener("click", () => window.print());
+    $("pbTotal").innerHTML = money(saleTotal);
+    $("btnPrintBar").disabled = false;
     renderInvoice(inp, unit, qty, total, saleUnit, saleTotal, typeTxt, tableRows, workshop);
   }
 
@@ -594,7 +621,7 @@ ul.ws li b{font-variant-numeric:tabular-nums;color:var(--accent);white-space:now
     $("settings").innerHTML =
       "<h2>الأسعار والإعدادات</h2>" +
       '<p class="hint">الأسعار بالدينار الجزائري، وهي تقديرية. عدّلها حسب سوقك وتُحفظ تلقائياً على هذا الجهاز.</p>' +
-      '<div class="grid2" style="margin-top:12px">' +
+      '<div class="price-grid" style="margin-top:12px">' +
         PRICE_FIELDS.map(([k, l]) =>
           '<div><label class="f" for="s_' + k + '">' + l + '</label>' +
           '<input type="number" step="any" min="0" id="s_' + k + '" value="' + S[k] + '"></div>'
@@ -637,12 +664,18 @@ ul.ws li b{font-variant-numeric:tabular-nums;color:var(--accent);white-space:now
     }
   });
 
+  /* ============ شريط الطباعة الثابت ============ */
+  $("btnPrintBar").addEventListener("click", () => { if (lastInput) window.print(); });
+
   /* ============ زر الحساب ============ */
   $("btnCalc").addEventListener("click", () => {
     const r = readInput();
     if (r.error) {
       $("err").textContent = r.error;
       $("result").classList.add("hide");
+      lastInput = null;
+      $("pbTotal").textContent = "احسب أولاً";
+      $("btnPrintBar").disabled = true;
       return;
     }
     $("err").textContent = "";
